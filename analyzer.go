@@ -15,7 +15,7 @@ func Print[T any](slice []T, comment ...string) {
 	}
 
 	printTableSlice(slice)
-	pritTableInfo(slice)
+	printTableInfo(slice)
 
 	fmt.Println()
 }
@@ -59,7 +59,7 @@ func printTableSlice[T any](slice []T) {
 	t.Render()
 }
 
-func pritTableInfo[T any](slice []T) {
+func printTableInfo[T any](slice []T) {
 	baseArrayPtr := getBaseArrayPtr(slice)
 
 	info := table.NewWriter()
@@ -87,26 +87,4 @@ func getBaseArrayPtr[T any](slice []T) unsafe.Pointer {
 	ptr := (*sliceType)(unsafe.Pointer(&slice)).ptr
 
 	return ptr
-}
-
-func getSliceAsText[T any](slice []T) string {
-	sliceText := "["
-
-	array := slice[:cap(slice)]
-
-	for i, element := range array {
-		if i != 0 {
-			sliceText += " "
-		}
-
-		sliceText += fmt.Sprintf("%v", element)
-
-		if i+1 == len(slice) {
-			sliceText += " |"
-		}
-	}
-
-	sliceText += "]"
-
-	return sliceText
 }
